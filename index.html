@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="Arzy API — Manga inspired developer dashboard">
+  <title>Arzy API — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#101014;--panel:#18181f;--panel2:#202029;--ink:#f4f1e9;--muted:#92919c;--line:#34333d;--lime:#d7ff64;--pink:#ff6b91;--blue:#8ea7ff;--mono:"DM Mono",monospace;--sans:"Space Grotesk",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;z-index:10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+    a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}.topbar{height:76px;position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:#101014df;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.06em;font-size:21px}.brand-mark{width:34px;height:34px;background:var(--lime);color:#111;display:grid;place-items:center;font-weight:700;clip-path:polygon(0 0,100% 0,100% 75%,75% 100%,0 100%);font-size:17px}
+    .top-right{display:flex;align-items:center;gap:18px}.status{font:11px var(--mono);color:var(--muted);display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+    .menu-btn{width:44px;height:44px;border:1px solid var(--line);background:var(--panel);border-radius:12px;display:grid;place-items:center;cursor:pointer;position:relative;z-index:42}.hamb{width:19px;height:14px;position:relative}.hamb span{height:2px;background:var(--ink);position:absolute;left:0;width:100%;transition:.3s}.hamb span:nth-child(1){top:0}.hamb span:nth-child(2){top:6px;width:70%}.hamb span:nth-child(3){top:12px}.menu-btn.active .hamb span:nth-child(1){top:6px;transform:rotate(45deg)}.menu-btn.active .hamb span:nth-child(2){opacity:0}.menu-btn.active .hamb span:nth-child(3){top:6px;transform:rotate(-45deg)}
+    .overlay{position:fixed;inset:0;background:#0009;z-index:35;opacity:0;visibility:hidden;transition:.3s}.overlay.show{opacity:1;visibility:visible}.drawer{position:fixed;z-index:40;right:0;top:0;height:100dvh;width:min(390px,88vw);padding:110px 34px 35px;background:#191920;border-left:1px solid var(--line);transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}.drawer.open{transform:translateX(0)}.drawer-label{font:10px var(--mono);color:var(--muted);letter-spacing:.2em;margin:0 0 18px}.nav-link{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:20px;font-weight:600;transition:.2s}.nav-link:hover{color:var(--lime);padding-left:8px}.nav-link small{font:11px var(--mono);color:var(--muted)}
+    main{padding-top:76px}.wrap{width:min(1160px,90%);margin:auto}.hero{min-height:620px;padding:105px 0 85px;position:relative;display:flex;align-items:center}.hero:after{content:"";position:absolute;right:2%;top:17%;width:min(39vw,420px);height:min(39vw,420px);border:1px solid #ffffff18;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d7ff6420,transparent 62%);box-shadow:0 0 0 35px #ffffff04,0 0 0 70px #ffffff03;pointer-events:none}
+    .hero-content{position:relative;z-index:1;max-width:760px}.eyebrow{font:11px var(--mono);letter-spacing:.18em;color:var(--lime);display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:26px;height:1px;background:var(--lime)}h1{font-size:clamp(54px,9vw,112px);line-height:.91;letter-spacing:-.085em;margin:26px 0 24px;font-weight:700}h1 em{font-style:normal;color:var(--lime);-webkit-text-stroke:1px var(--lime)}.hero p{max-width:500px;color:var(--muted);font-size:16px;line-height:1.8}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.btn{border:1px solid var(--line);padding:13px 18px;border-radius:8px;background:transparent;color:var(--ink);font-weight:600;font-size:13px;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:10px}.btn.primary{background:var(--lime);color:#111;border-color:var(--lime)}.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px #0005}.btn.primary:hover{background:#e4ff91}.hero-stamp{position:absolute;right:8%;bottom:17%;z-index:2;width:112px;height:112px;border:1px solid var(--lime);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--lime);font:10px var(--mono);transform:rotate(12deg);background:#101014a8}
+    .section{padding:82px 0;border-top:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:30px}.kicker{font:10px var(--mono);letter-spacing:.18em;color:var(--muted)}h2{font-size:clamp(32px,5vw,54px);letter-spacing:-.065em;line-height:1;margin:12px 0 0}.section-note{color:var(--muted);font-size:13px;max-width:300px;line-height:1.7}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{padding:23px;background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:135px;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:70px;height:70px;border:1px solid #ffffff12;border-radius:50%;right:-20px;bottom:-30px}.stat-label{font:10px var(--mono);color:var(--muted);letter-spacing:.12em}.stat-value{font-size:36px;font-weight:700;letter-spacing:-.06em;margin-top:15px}.stat-value span{font-size:13px;color:var(--lime);letter-spacing:0;margin-left:4px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:24px}.panel-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.panel h3{margin:0;font-size:17px;letter-spacing:-.03em}.tag{font:10px var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:5px;color:var(--lime)}.endpoint{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}.method{font:10px var(--mono);padding:5px 7px;border-radius:4px;background:#d7ff6418;color:var(--lime)}.path{font:12px var(--mono);color:#d9d7df}.endpoint small{margin-left:auto;color:var(--muted);font:10px var(--mono)}
+    .tool-card{display:flex;flex-direction:column;gap:14px}.field-label{font:10px var(--mono);color:var(--muted);letter-spacing:.1em;margin-bottom:7px;display:block}.field{width:100%;background:#101014;border:1px solid var(--line);border-radius:8px;padding:12px 13px;color:var(--ink);outline:none;transition:.2s}.field:focus{border-color:var(--lime);box-shadow:0 0 0 3px #d7ff6412}.field::placeholder{color:#62616b}textarea.field{resize:vertical;min-height:105px}.result{background:#101014;border:1px solid var(--line);border-radius:8px;padding:14px;min-height:55px;color:var(--muted);font:12px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}.result.good{color:var(--lime)}.result.bad{color:var(--pink)}.result img{max-width:220px;display:block;background:white;padding:8px;border-radius:4px}.row-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .docs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.doc{padding:21px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.doc-index{font:11px var(--mono);color:var(--lime)}.doc h3{font-size:17px;margin:18px 0 8px}.doc p{color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 14px}.doc code{font:11px var(--mono);color:var(--blue);overflow-wrap:anywhere}
+    .footer{padding:30px 0 45px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font:10px var(--mono);letter-spacing:.05em}.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1)}.reveal.visible{opacity:1;transform:translateY(0)}.delay1{transition-delay:.1s}.delay2{transition-delay:.2s}.delay3{transition-delay:.3s}
+    .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--lime);color:#111;padding:12px 18px;border-radius:8px;font:12px var(--mono);z-index:80;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.docs{grid-template-columns:1fr}.hero{min-height:590px}.hero:after{right:-18%;top:12%;width:65vw;height:65vw;opacity:.65}.hero-stamp{right:4%;bottom:8%;width:85px;height:85px;font-size:8px}.section-head{align-items:start;flex-direction:column}.section-note{max-width:500px}}
+    @media(max-width:480px){.topbar{height:66px;padding:0 5%}.brand{font-size:18px}.status{display:none}main{padding-top:66px}.hero{padding:85px 0 70px;min-height:560px}h1{font-size:58px}.hero p{font-size:14px}.stats{gap:8px}.stat{padding:17px;min-height:120px}.stat-value{font-size:30px}.section{padding:62px 0}.panel{padding:18px}.row-fields{grid-template-columns:1fr}.footer{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">A.</span><span>ARZY<span style="color:var(--lime)">API</span></span></a>
+    <div class="top-right"><div class="status"><span class="dot"></span> SISTEM AKTIF</div><button class="menu-btn" id="menuBtn" aria-label="Buka navigasi" aria-expanded="false"><span class="hamb"><span></span><span></span><span></span></span></button></div>
+  </header>
+  <div class="overlay" id="overlay"></div>
+  <nav class="drawer" id="drawer" aria-label="Navigasi utama">
+    <p class="drawer-label">NAVIGASI / 01</p>
+    <a class="nav-link" href="#dashboard"><span>Dasbor</span><small>01 ↗</small></a>
+    <a class="nav-link" href="#tools"><span>Alat API</span><small>02 ↗</small></a>
+    <a class="nav-link" href="#documentation"><span>Dokumentasi</span><small>03 ↗</small></a>
+    <a class="nav-link" href="#status"><span>Status Sistem</span><small>04 ↗</small></a>
+    <div style="margin-top:42px;color:var(--muted);font:10px/1.8 var(--mono)">KONSOL ARZY API<br>DIBUAT UNTUK KREATOR & PENGEMBANG.</div>
+  </nav>
+
+  <main>
+    <section class="section" id="dashboard"><div class="wrap">
+      <div class="section-head reveal"><div><div class="kicker">01 / RINGKASAN</div><h2>Dasbor.</h2></div><p class="section-note">Ringkasan layanan Arzy API dan akses cepat ke seluruh fitur yang tersedia.</p></div>
+      <div class="stats">
+        <div class="stat reveal"><div class="stat-label">ENDPOINT TERSEDIA</div><div class="stat-value">03<span>AKTIF</span></div></div>
+        <div class="stat reveal delay1"><div class="stat-label">LAYANAN AI</div><div class="stat-value">01<span>MODEL</span></div></div>
+        <div class="stat reveal delay2"><div class="stat-label">BATAS DEMO HARIAN</div><div class="stat-value" id="limitStat">20<span>REQ</span></div></div>
+        <div class="stat reveal delay3"><div class="stat-label">SERVER STATUS</div><div class="stat-value" style="font-size:27px;color:var(--lime)">AKTIF<span>●</span></div></div>
+      </div>
+      <div class="grid2" style="margin-top:14px">
+        <div class="panel reveal"><div class="panel-top"><h3>Endpoint tersedia</h3><span class="tag">3 ROUTES</span></div>
+          <div class="endpoint"><span class="method">GET</span><span class="path">/api/ai</span><small>AI GENERATOR</small></div>
+          <div class="endpoint"><span class="method">GET</span><span class="path">/api/qrcode</span><small>QR GENERATOR</small></div>
+          <div class="endpoint"><span class="method">GET</span><span class="path">/api/gempa</span><small>BMKG DATA</small></div>
+        </div>
+        <div class="panel reveal delay1" id="status"><div class="panel-top"><h3>Pengaturan koneksi</h3><span class="tag">CONFIG</span></div>
+          <label class="field-label" for="apiKey">API KEY</label><input class="field" id="apiKey" type="password" value="demo-5cb56887f7ea75de" autocomplete="off" placeholder="Masukkan kunci API">
+          <p style="font-size:11px;color:var(--muted);line-height:1.7;margin:12px 0 0">Kunci demo tersedia dari konfigurasi server. Pemilik dapat memakai OWNER_API_KEY dari environment variable. Jangan bagikan kunci pribadi.</p>
+        </div>
+      </div>
+    </div></section>
+
+
+    <section class="hero" id="home"><div class="wrap"><div class="hero-content">
+      <div class="eyebrow reveal">DASHBOR PENGEMBANG — 2026</div>
+      <h1 class="reveal delay1">KEMBANGKAN<br><em>IDEMU.</em></h1>
+      <p class="reveal delay2">Satu tempat untuk mengakses layanan API Arzy. Coba fitur AI, buat kode QR, dan pantau informasi gempa melalui satu dasbor.</p>
+      <div class="hero-actions reveal delay3"><a class="btn primary" href="#dashboard">Lihat dasbor <span>↘</span></a><a class="btn" href="#documentation">Baca dokumentasi ↗</a></div>
+    </div><div class="hero-stamp">WUJUDKAN<br>IDE<br>JADI<br>NYATA ✳</div></div></section>
+
+    <section class="section" id="tools"><div class="wrap">
+      <div class="section-head reveal"><div><div class="kicker">02 / RUANG UJI</div><h2>Alat API.</h2></div><p class="section-note">Coba endpoint secara langsung. Masukkan kunci API di panel dashboard terlebih dahulu.</p></div>
+      <div class="grid2">
+        <div class="panel tool-card reveal"><div class="panel-top"><h3>✳ Generator AI</h3><span class="tag">/api/ai</span></div>
+          <div><label class="field-label" for="aiPrompt">PROMPT KAMU</label><textarea class="field" id="aiPrompt" placeholder="Tulis pertanyaan atau instruksi di sini..."></textarea></div>
+          <button class="btn primary" id="askBtn">Buat jawaban ↗</button><div class="result" id="aiResult">Hasil AI akan muncul di sini.</div>
+        </div>
+        <div class="panel tool-card reveal delay1"><div class="panel-top"><h3>▦ Generator QR</h3><span class="tag">/api/qrcode</span></div>
+          <div><label class="field-label" for="qrText">TEKS / URL</label><input class="field" id="qrText" placeholder="https://example.com"></div>
+          <button class="btn primary" id="qrBtn">Buat kode QR ↗</button><div class="result" id="qrResult">Kode QR akan muncul di sini.</div>
+        </div>
+        <div class="panel tool-card reveal"><div class="panel-top"><h3>⌁ Informasi gempa</h3><span class="tag">/api/gempa</span></div>
+          <p style="font-size:12px;color:var(--muted);line-height:1.7;margin:0">Ambil informasi gempa terbaru dari layanan BMKG yang tersedia di server.</p>
+          <button class="btn primary" id="quakeBtn">Ambil data terbaru ↗</button><div class="result" id="quakeResult">Tekan tombol untuk mengambil data.</div>
+        </div>
+        <div class="panel tool-card reveal delay1"><div class="panel-top"><h3>⌘ Permintaan cepat</h3><span class="tag">API URL</span></div>
+          <p style="font-size:12px;color:var(--muted);line-height:1.7;margin:0">Contoh alamat endpoint dapat disalin untuk digunakan di proyek kamu.</p>
+          <div class="result" id="quickUrl">/api/ai?apikey=KUNCI_API&amp;q=Halo</div><button class="btn" id="copyBtn">Salin contoh URL ↗</button>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="section" id="documentation"><div class="wrap">
+      <div class="section-head reveal"><div><div class="kicker">03 / DOKUMENTASI PENGEMBANG</div><h2>Dokumentasi.</h2></div><p class="section-note">Panduan singkat parameter dan respons endpoint Arzy API.</p></div>
+      <div class="docs">
+        <article class="doc reveal"><div class="doc-index">ENDPOINT / 001</div><h3>Generator AI</h3><p>Mengirim prompt ke model AI dan mengembalikan teks hasil generasi.</p><code>GET /api/ai?apikey=KEY&amp;q=TEXT</code></article>
+        <article class="doc reveal delay1"><div class="doc-index">ENDPOINT / 002</div><h3>QR Code</h3><p>Membuat gambar kode QR PNG dari teks atau alamat URL.</p><code>GET /api/qrcode?apikey=KEY&amp;text=URL</code></article>
+        <article class="doc reveal delay2"><div class="doc-index">ENDPOINT / 003</div><h3>Earthquake</h3><p>Mengambil data gempa terbaru dari sumber BMKG.</p><code>GET /api/gempa?apikey=KEY</code></article>
+      </div>
+      <div class="panel reveal" style="margin-top:14px"><div class="panel-top"><h3>Format respons</h3><span class="tag">JSON</span></div><pre style="margin:0;color:#b9c0d8;font:12px/1.8 var(--mono);white-space:pre-wrap">{
+  "status": true,
+  "result": "..."
+}</pre><p style="font-size:11px;color:var(--muted);line-height:1.7;margin:12px 0 0">Catatan: endpoint QR mengembalikan gambar PNG. Jika kunci API tidak valid, server mengembalikan HTTP 401. Jika batas harian habis, server mengembalikan HTTP 429.</p></div>
+    </div></section>
+  </main>
+  <footer class="wrap footer"><span>© 2026 ARZY API — SEMUA SISTEM BERJALAN NORMAL.</span><span>DIBUAT DENGAN SEDIKIT KEUNIKAN ✳</span></footer>
+  <div class="toast" id="toast">Berhasil disalin</div>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const menuBtn = $('#menuBtn'), drawer = $('#drawer'), overlay = $('#overlay');
+    function toggleMenu(open){menuBtn.classList.toggle('active',open);drawer.classList.toggle('open',open);overlay.classList.toggle('show',open);menuBtn.setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':''}
+    menuBtn.addEventListener('click',()=>toggleMenu(!drawer.classList.contains('open')));
+    overlay.addEventListener('click',()=>toggleMenu(false));
+    document.querySelectorAll('.nav-link').forEach(a=>a.addEventListener('click',()=>toggleMenu(false)));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
+
+    const observer = new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    const apiKey = () => $('#apiKey').value.trim();
+    const api = (path, params={}) => {const u=new URL(path,location.origin);u.searchParams.set('apikey',apiKey());Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));return u};
+    function showResult(el,text,type=''){el.className='result '+type;el.textContent=text}
+    function loading(el){showResult(el,'Menghubungkan ke Arzy API...')}
+    async function requestJson(url){const r=await fetch(url);let d;try{d=await r.json()}catch{throw new Error('Respons server tidak valid')}if(!r.ok)throw new Error(d.message||`HTTP ${r.status}`);return d}
+    $('#askBtn').addEventListener('click',async()=>{const q=$('#aiPrompt').value.trim(),out=$('#aiResult');if(!apiKey())return showResult(out,'Masukkan kunci API terlebih dahulu.','bad');if(!q)return showResult(out,'Prompt tidak boleh kosong.','bad');if(q.length>2000)return showResult(out,'Maksimal 2000 karakter.','bad');loading(out);$('#askBtn').disabled=true;try{const d=await requestJson(api('/api/ai',{q}));showResult(out,d.result||'Belum ada hasil.','good')}catch(e){showResult(out,e.message,'bad')}finally{$('#askBtn').disabled=false}});
+    $('#qrBtn').addEventListener('click',async()=>{const text=$('#qrText').value.trim(),out=$('#qrResult');if(!apiKey())return showResult(out,'Masukkan kunci API terlebih dahulu.','bad');if(!text)return showResult(out,'Isi teks atau URL terlebih dahulu.','bad');if(text.length>1000)return showResult(out,'Maksimal 1000 karakter.','bad');loading(out);$('#qrBtn').disabled=true;try{const r=await fetch(api('/api/qrcode',{text}));if(!r.ok){let d={};try{d=await r.json()}catch{}throw new Error(d.message||`HTTP ${r.status}`)}const blob=await r.blob(),url=URL.createObjectURL(blob);out.className='result good';out.innerHTML='';const img=document.createElement('img');img.src=url;img.alt='Generated QR code';out.append(img);const a=document.createElement('a');a.href=url;a.download='arzy-qrcode.png';a.textContent='Unduh PNG ↓';a.style.cssText='display:inline-block;margin-top:12px;color:var(--lime);font:11px var(--mono)';out.append(a)}catch(e){showResult(out,e.message,'bad')}finally{$('#qrBtn').disabled=false}});
+    $('#quakeBtn').addEventListener('click',async()=>{const out=$('#quakeResult');if(!apiKey())return showResult(out,'Masukkan kunci API terlebih dahulu.','bad');loading(out);$('#quakeBtn').disabled=true;try{const d=await requestJson(api('/api/gempa'));const g=d.result||{};const summary=[`SUMBER: ${d.sumber||'BMKG'}`,`WAKTU: ${g.Tanggal||'-'} ${g.Jam||''}`,`MAGNITUDO: ${g.Magnitude||'-'}`,`KEDALAMAN: ${g.Kedalaman||'-'}`,`LOKASI: ${g.Wilayah||'-'}`,`POTENSI: ${g.Potensi||'-'}`,`DIRASAKAN: ${g.Dirasakan||'-'}`].join('\\n');showResult(out,summary,'good')}catch(e){showResult(out,e.message,'bad')}finally{$('#quakeBtn').disabled=false}});
+    function refreshQuick(){const u=new URL('/api/ai',location.origin);u.searchParams.set('apikey','KUNCI_API');u.searchParams.set('q','Halo');$('#quickUrl').textContent=u.pathname+u.search}
+    $('#copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#quickUrl').textContent);const t=$('#toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}catch{showResult($('#quickUrl'),'Fitur salin tidak tersedia di browser ini.','bad')}});
+    $('#apiKey').addEventListener('input',()=>{const val=apiKey();$('#limitStat').innerHTML=val==='demo-5cb56887f7ea75de'?'20<span>REQ</span>':'—<span>REQ</span>'});
+    refreshQuick();
+  </script>
+</body>
+</html>
